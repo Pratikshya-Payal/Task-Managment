@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}My TODOs{% endblock %}
+
+{% block content %}
+  <h1>Todo List — {{ request.user.username }}</h1>
+  <div class="actions">
+    <a class="btn" href="{% url 'add_todo' %}">Add Task</a>
+    <a class="btn" href="{% url 'logout' %}">Logout</a>
+  </div>
+
+  <table class="todo-table">
+    <thead>
+      <tr><th>Sr No</th><th>Title</th><th>Date</th><th>Completed</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for t in todos %}
+      <tr class="{% if t.completed %}done{% endif %}">
+        <td>{{ t.srno }}</td>
+        <td>{{ t.title }}</td>
+        <td>{{ t.date|date:"Y-m-d H:i" }}</td>
+        <td>{{ t.completed }}</td>
+        <td>
+          <a href="{% url 'edit_todo' t.srno %}">Edit</a>
+          <form method="post" action="{% url 'delete_todo' t.srno %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" onclick="return confirm('Delete this task?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No tasks yet. Add one!</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

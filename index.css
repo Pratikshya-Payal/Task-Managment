@@ -1,0 +1,27 @@
+/* index.css: page layout and base darkblue background */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #0b2f66; /* darkblue */
+  color: #fff;
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: 40px auto;
+  background: rgba(255,255,255,0.03);
+  padding: 20px;
+  border-radius: 8px;
+}
+h1 { text-align:center; margin:0 0 20px 0; }
+.actions { text-align:right; margin-bottom:10px; }
+.btn {
+  background: #2b6cb0;
+  color: white;
+  padding: 6px 12px;
+  text-decoration: none;
+  border-radius: 6px;
+  margin-left: 8px;
+}
+.msg { color: #ffdddd; background: #400; padding:8px; border-radius:5px; }
